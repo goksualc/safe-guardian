@@ -1,0 +1,28 @@
+{
+  "name": "safe-guardian-monitor",
+  "version": "1.0.0",
+  "description": "Gelato Web3 Function for monitoring Safe Guardian contracts",
+  "main": "index.ts",
+  "scripts": {
+    "build": "web3-functions build",
+    "deploy": "web3-functions deploy",
+    "test": "web3-functions test"
+  },
+  "dependencies": {
+    "@gelatonetwork/web3-functions-sdk": "^0.1.0",
+    "ethers": "^6.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.9.2"
+  },
+  "keywords": [
+    "gelato",
+    "web3-functions",
+    "safe",
+    "guardian",
+    "monitoring"
+  ],
+  "author": "Safe Guardian Team",
+  "license": "MIT"
+}

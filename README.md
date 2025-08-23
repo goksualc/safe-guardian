@@ -119,6 +119,45 @@ await guardian.setBlock("0x...", true);
 await guardian.setDedicatedMsgSender("0x...");
 ```
 
+## 🤖 Gelato Web3 Function Integration
+
+The project includes a Gelato Web3 Function for automated monitoring and alerting:
+
+### Features:
+- **Automatic Monitoring**: Continuously monitors Safe Guardian state
+- **Balance Threshold Alerts**: Pauses guardian when Safe balance exceeds threshold
+- **Slack Webhook Integration**: Sends notifications when guardian is paused
+- **Non-blocking Alerts**: Webhook failures don't prevent guardian pausing
+
+### Quick Setup:
+
+1. **Deploy Web3 Function**:
+```bash
+cd web3-functions/safe-guardian-monitor
+npm install
+npm run build
+npm run deploy
+```
+
+2. **Configure Task Parameters**:
+```json
+{
+  "GUARDIAN_ADDRESS": "0x...",
+  "SAFE_ADDRESS": "0x...",
+  "RPC_URL": "https://...",
+  "PAUSE_THRESHOLD_ETH": "1.0"
+}
+```
+
+3. **Add Webhook Secret**:
+```json
+{
+  "SLACK_WEBHOOK": "https://hooks.slack.com/services/..."
+}
+```
+
+For detailed Web3 Function documentation, see [`web3-functions/safe-guardian-monitor/README.md`](web3-functions/safe-guardian-monitor/README.md).
+
 ## 🛠️ Development
 
 ### Compile Contracts
@@ -154,6 +193,12 @@ safe-guardian/
 ├── scripts/
 │   ├── deployGuardian.js         # Deployment script
 │   └── whoami.ts                 # Account info script
+├── web3-functions/
+│   └── safe-guardian-monitor/    # Gelato Web3 Function
+│       ├── index.ts              # Main function logic
+│       ├── schema.json           # Function configuration
+│       ├── package.json          # Dependencies
+│       └── README.md             # Function documentation
 ├── hardhat.config.ts             # Hardhat configuration
 ├── tsconfig.json                 # TypeScript configuration
 ├── package.json                  # Dependencies

@@ -1,0 +1,44 @@
+{
+  "title": "Safe Guardian Monitor",
+  "description": "Monitors Safe Guardian contract and pauses when conditions are met",
+  "type": "object",
+  "properties": {
+    "GUARDIAN_ADDRESS": {
+      "type": "string",
+      "description": "Address of the SafeGuardian contract",
+      "pattern": "^0x[a-fA-F0-9]{40}$"
+    },
+    "SAFE_ADDRESS": {
+      "type": "string", 
+      "description": "Address of the Safe contract to monitor",
+      "pattern": "^0x[a-fA-F0-9]{40}$"
+    },
+    "RPC_URL": {
+      "type": "string",
+      "description": "RPC URL for the blockchain network"
+    },
+    "PAUSE_THRESHOLD_ETH": {
+      "type": "string",
+      "description": "ETH threshold to trigger pause (default: 1.0)",
+      "default": "1.0"
+    },
+    "MONITOR_INTERVAL_SECONDS": {
+      "type": "string",
+      "description": "Interval between checks in seconds (default: 300)",
+      "default": "300"
+    },
+    "SLACK_WEBHOOK": {
+      "type": "string",
+      "description": "Slack webhook URL for alerts (optional)",
+      "format": "uri"
+    }
+  },
+  "required": ["GUARDIAN_ADDRESS", "SAFE_ADDRESS", "RPC_URL"],
+  "secrets": {
+    "SLACK_WEBHOOK": {
+      "type": "string",
+      "description": "Slack webhook URL for alerts (preferred over userArgs)",
+      "format": "uri"
+    }
+  }
+}
